@@ -1,84 +1,60 @@
 ---
-title: "Flow explorer"
-company: "SevOne SaaS"
+title: "Network collector"
+company: "SevOne"
 role: "UX Designer + 6 months"
 thumbnail: "/assets/projects/flow.png"
 weight: 2
 ---
 
-#### Objective
+#### Overview
 
-Flow explorer was initially positioned as a usability improvement initiative. However, early analysis revealed a deeper opportunity: users were not only struggling to navigate flow data — they were struggling to trust it.
+Making network monitoring easier to set up and manage. Network collectors are essential for gathering performance data, but deploying and maintaining them can be complex, especially for first-time users. I worked on designing a more intuitive experience that guides users through their initial collector deployment and provides the tools needed to monitor, manage, and troubleshoot collectors afterward. 
 
-Enterprise customers manage thousands of devices and interfaces generating high volumes of network flow data. Misconfigured ingestion rules, unclear interface permissions, and inconsistent device-level policies slowed troubleshooting and increased operational risk.
+My focus was on simplifying first-time setup and collector deployment, improving visibility into collector health and status, streamlining maintenance and troubleshooting workflows, and creating a consistent experience from onboarding to ongoing management.
 
-The objective evolved into a systems-level redesign that would:
 
-- reduce time-to-insight during network investigations
-- increase transparency into flow ingestion across devices and interfaces
-- enable scalable governance through rule-based ingestion management
-- align configuration and exploration into a cohesive experience
+#### The challenge
 
-The goal was to transform flow explorer from a visualization tool into a governed, scalable flow management ecosystem.
+Designing for two different user needs. Users interact with network collectors at different stages of their journey. 
+- First-time users need guidance to deploy collectors, configure their environment, and begin monitoring their network. 
+- Returning users need quick access to collector health, operational details, and troubleshooting actions. 
+The challenge was to support both needs without introducing unnecessary complexity. How might we make collector deployment approachable for new users while keeping ongoing management efficient for experienced users?
 
-#### Problem statement
 
-Flow explorer surfaced complex traffic data, but the ingestion logic determining what data was available lacked visibility and clarity.
-Users managing multi-interface devices could not easily determine which interfaces were allowing or disallowing flow ingestion, how rule
-inheritance behaved across device groups, and whether missing data was caused by traffic behavior or misconfiguration.
-Because many devices allow flow across multiple interfaces, rule precedence and overrides introduced technical edge cases that were
-difficult to understand. These gaps created ingestion ambiguity, excess data collection, and longer troubleshooting cycles.
-Configuration and exploration had been designed as separate systems, yet users experienced them as one continuous workflow.
-The friction in analysis was often rooted in governance.
+#### Design approach
 
-#### Discovery
+In designing around the collector lifecycle, I focused on three principles.
+- Guide, don't overwhelm by breaking initial setup into manageable steps with clear instructions and next actions. 
+- Prioritize operational visibility by surfacing essential collector information so users can quickly understand system health. 
+- Make troubleshooting actionable by connecting collector status and operational details with relevant maintenance actions.
 
-Cross-functional discovery sessions mapped the full lifecycle of flow data — from ingestion rule creation to anomaly investigation.
-Support ticket reviews revealed that troubleshooting frequently began with verifying whether flow data had been ingested correctly before analysis could begin.
-Technical deep-dives uncovered additional complexity around device-level flow permissions, interface-level overrides, hierarchical rule inheritance, conflict resolution behavior.
-This discovery phase reframed the initiative. Rather than optimizing isolated UI components, the solution required making ingestion logic visible, explainable, and manageable at scale.
-Stakeholders aligned around a unified vision: connect governance and exploration into a single, transparent system.
 
-![flow requirements](/assets/project/flow/flow-requirements.png)
+#### The solution
 
-#### Design process
+Guided First-Time Onboarding
+Helping users get from initial setup to network monitoring. I designed an onboarding experience that organizes setup into three sequential steps. Deploy collectors to establish the infrastructure needed to collect network data. Add devices to connect devices or scan subnets to begin monitoring. Complete setup to finish configuration and access network insights. Key design decisions included introducing a step-by-step structure to clarify setup order, using progressive disclosure to keep users focused on the current task, adding estimated completion times to set expectations, incorporating contextual resources for users needing additional guidance, and using step availability to communicate dependencies. This matters because users have a clear starting point and can understand how each task contributes to getting their monitoring environment ready.
 
-A simplified mental model for ingestion governance was developed by mapping backend rule inheritance and multi-interface device
-behavior into a clear hierarchical framework. Close collaboration with engineering ensured that the frontend experience
-accurately reflected backend logic, preventing discrepancies between system behavior and user expectations.
+Centralized Collector Management
+Making collector health and operational information easier to understand. I designed a centralized management page that provides an overview of deployed collectors and their operational status. Key design decisions included prioritizing health status and last-seen information for quick assessment, surfacing collector version, monitored devices, and deployment date, using recognizable status indicators to communicate collector health, adding search functionality to help users locate specific collectors, and consolidating collector-specific actions into a contextual overflow menu. This matters because users can quickly assess collector health and access management actions without navigating across multiple interfaces.
 
-![flow low-fi](/assets/project/flow/flow-low-fi.png)
+Streamlined Maintenance & Troubleshooting
+Helping users move from identifying problems to taking action. Beyond deployment, collectors require ongoing maintenance to remain operational. The management experience supports workflows such as upgrading to keep collectors on the appropriate software version, redeploying to reinitiate collector deployment when needed, and regenerating an API key to replace credentials used for collector connectivity. Rather than exposing every action at once, I used contextual controls to keep the interface focused while making maintenance options accessible. This matters because users have a centralized place to investigate collector issues and initiate corrective actions.
 
-The flow interface manager was introduced as a centralized control layer for managing ingestion across devices and interfaces.
 
-The design emphasized hierarchy, state clarity, and relational context. Users gained system-wide visibility into ingestion coverage and could quickly identify misconfigured interfaces.
+#### Design validation
 
-Special consideration was given to devices that allow flow across multiple interfaces. Rule precedence and override
-behavior were made explicit through clear visual indicators, reducing ambiguity and preventing silent conflicts. This shifted ingestion management from reactive troubleshooting to proactive governance.
+The design focused on two usability goals. For onboarding, I evaluated whether users can identify where to begin, if the setup sequence is understandable, and whether next steps and dependencies are clear. For collector management, I evaluated whether users can quickly identify collector health, if relevant maintenance actions are discoverable, and whether users can understand what action to take when issues arise.
 
-A scalable flow rules system was designed to support device-level rule application, interface-level overrides, and bulk policy management.
-A core principle of the framework was explainability. Each rule state communicates both status and cause, allowing administrators to understand how inheritance and overrides impact ingestion behavior.
-Iterative prototyping and validation ensured that flexibility did not introduce fragility. The result was a governance system capable of scaling across thousands of interfaces while maintaining clarity and predictability.
-With ingestion governance clarified, Flow Explorer itself was restructured to reduce cognitive friction and accelerate anomaly detection.
+#### Outcome and impact
 
-Stronger visual hierarchy, persistent filtering controls, and streamlined drill-down patterns improved investigative efficiency.
-Because ingestion status was now transparent and reliable, users could move directly into traffic analysis without questioning data completeness.
+The design established a cohesive experience across the collector lifecycle, with four intended benefits. 
+- Clearer onboarding makes collector deployment more approachable for first-time users through a guided setup sequence. 
+- Better operational visibility surfaces essential collector health and deployment information via a centralized management interface. 
+- More accessible troubleshooting supports common maintenance and recovery workflows through contextual actions. 
+- Greater experience consistency connects onboarding and management experiences to support users from initial setup through ongoing operations. 
 
-![flow make devices](/assets/project/flow/make-flow-devices.png)
+#### Reflection
 
-#### Final deliverables
+The biggest design consideration was supporting users with different levels of experience and different goals. First-time users benefit from structured guidance, while experienced users need quick access to information and controls. This project reinforced the importance of designing for the complete user journey rather than optimizing individual workflows in isolation. By connecting onboarding, monitoring, and maintenance, I aimed to make a technically complex experience more approachable without sacrificing the functionality users need.
 
-- Redesigned flow explorer with improved hierarchy and faster troubleshooting workflows
-- Flow interface manager for centralized ingestion visibility and control
-- Scalable flow rules framework supporting multi-interface device governance
-- Clear rule precedence and inheritance modeling
-- High-fidelity prototypes and implementation-ready specifications
 
-![flow rules](/assets/project/flow/flow-rules.png)
-
-By connecting configuration and exploration, the redesign reduced ingestion ambiguity and improved troubleshooting
-efficiency in complex enterprise environments.
-The introduction of governance visibility and scalable rule management strengthened user confidence in flow data integrity.
-The flow explorer evolved from a dense visualization interface into a transparent, governed system capable of supporting enterprise-scale network operations.
-
-![flow rules expanded](/assets/project/flow/flow-rules-expanded.png)
