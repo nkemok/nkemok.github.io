@@ -1,6 +1,6 @@
 ---
 title: "Trap events management"
-company: "SevOne SaaS"
+company: "SevOne"
 role: "UX Designer + 6 months"
 thumbnail: "/assets/projects/sev1.png"
 weight: 1
