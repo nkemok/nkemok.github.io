@@ -20,8 +20,7 @@ learn implementation details.
 
 #### The challenge
 
-The existing UI exposed implementation details such as priority values while 
-hiding relationships between rule categories and evaluation order. 
+The UI reflected the system implementation rather than the user's mental model. Users had to infer behavior rather than see it. The existing table exposed several underlying system concepts, but their relationships were unclear. The existing UI showed priority values while hiding relationships between rule categories and evaluation order. 
 Administrators needed to answer three critical questions:
 - Which rules are evaluated first?
 - Which interfaces does a rule apply to?
@@ -33,14 +32,6 @@ Pain points
 - Users needed to mentally combine multiple attributes to understand rule 
 behavior.
 - Planned drag-and-drop interactions conflicted with backend limitations.
-
-
-
-#### The problem 
-
-The UI reflected the system implementation rather than the user's mental model. Users had to infer behavior rather than see it. The existing table exposed several underlying system concepts, but their relationships were unclear.
-
-
 
 #### Design audit
 
@@ -61,9 +52,9 @@ Several pieces of information needed to be visible at a glance.
 I explored retaining the numbered priorities but visually separating them in the table to give the user a sense of the rule groups. This approach preserved the backend logic, but it did not explain why the rules belonged together.
 
 I explored another approach to reframe priorities as rule groups. Instead of exposing backend numbered priorities, I surfaced categories that reflected user intent:
-Existing and new - User rules that apply to current and future interfaces
-New interfaces - User rules that apply only to newly discovered interfaces
-System rule - Read-only rules managed by the platform
+- Existing and new: User rules that apply to current and future interfaces
+- New interfaces: User rules that apply only to newly discovered interfaces
+- System rule: Read-only rules managed by the platform
 
 This shifted the conversation from "What is Priority 2?" to "How does this rule behave?" so I consolidated these concepts into a single rule group column that 
 communicated both applicability and ownership while reducing visual complexity.
