@@ -13,7 +13,6 @@ across devices, interfaces, device groups, and object groups. As the rule engine
 evolved, users struggled to understand rule evaluation order, interface applicability, 
 and how rules could be reordered.
 
-
 My goal was to simplify the rule management experience, reduce cognitive load, 
 and make the underlying rule behavior understandable without requiring users to 
 learn implementation details.
@@ -24,16 +23,16 @@ learn implementation details.
 The existing UI exposed implementation details such as priority values while 
 hiding relationships between rule categories and evaluation order. 
 Administrators needed to answer three critical questions:
-• Which rules are evaluated first?
-• Which interfaces does a rule apply to?
-• Which rules can be reordered?
+- Which rules are evaluated first?
+- Which interfaces does a rule apply to?
+- Which rules can be reordered?
 
 Pain points
-• Evaluation order was difficult to understand.
-• Reordering constraints were not obvious.
-• Users needed to mentally combine multiple attributes to understand rule 
+- Evaluation order was difficult to understand.
+- Reordering constraints were not obvious.
+- Users needed to mentally combine multiple attributes to understand rule 
 behavior.
-• Planned drag-and-drop interactions conflicted with backend limitations.
+- Planned drag-and-drop interactions conflicted with backend limitations.
 
 
 
@@ -97,17 +96,17 @@ For a clearer reordering mode, users understand that rules are evaluated by grou
 
 I evaluated the design against three primary user tasks.
 
-Task 1: Identifying rule order evaluation
+- Identifying rule order evaluation
 Question: Which rules are processed first?
 Result: Users can determine evaluation precedence directly from the rule group 
 classification without needing to understand internal priority values.
 
-Task 2: Understanding rule applicability
+- Understanding rule applicability
 Question: Which interfaces does a rule apply to?
 Result: Users can quickly distinguish rules that apply to existing and new 
 interfaces from those that apply only to new interfaces.
 
-Task 3: Reordering rules
+- Reordering rules
 Question: Which rules can be reordered and how?
 Result: The combination of rule grouping, interaction, and explanatory 
 guidance made the reorder boundaries more discoverable and predictable.
